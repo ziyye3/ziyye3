@@ -76,11 +76,10 @@ def make_items(events):
 
 def render(items):
     if not items:
-        return '      <p><sub>...</sub></p>'
-    rows = ["      <ul>"]
+        return '      <p align="center">...</p>'
+    rows = []
     for label, url, date in items:
-        rows.append(f'        <li><a href="{escape(url, quote=True)}">{escape(label)}</a> <sub>· {date}</sub></li>')
-    rows.append("      </ul>")
+        rows.append(f'      <p>✧ <a href="{escape(url, quote=True)}">{escape(label)}</a> · {escape(date)}</p>')
     return "\n".join(rows)
 
 
