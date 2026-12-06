@@ -76,7 +76,7 @@ def make_items(events):
 
 def render(items):
     if not items:
-        return '      <p><sub>No recent public activity found.</sub></p>'
+        return '      <p><sub>...</sub></p>'
     rows = ["      <ul>"]
     for label, url, date in items:
         rows.append(f'        <li><a href="{escape(url, quote=True)}">{escape(label)}</a> <sub>· {date}</sub></li>')
