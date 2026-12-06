@@ -4,7 +4,11 @@
       <img src="https://raw.githubusercontent.com/ziyye3/ziyye3/main/chessboard.png" width="100%" alt="보라색 체스판">
     </td>
     <td width="63%" valign="middle">
-      <img src="https://raw.githubusercontent.com/ziyye3/ziyye3/main/selection.gif" width="100%" alt="Choose your piece: chess pieces and their dialogue">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ziyye3/ziyye3/main/selection-dark.gif">
+        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ziyye3/ziyye3/main/selection-light.gif">
+        <img src="https://raw.githubusercontent.com/ziyye3/ziyye3/main/selection-light.gif" width="100%" alt="Choose your piece: chess pieces and their dialogue">
+      </picture>
       <hr>
       <!-- ACTIVITY:START -->
       <p align="center">...</p>
