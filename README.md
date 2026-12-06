@@ -6,7 +6,7 @@
     <td width="52%" valign="middle">
       <h3>✦ Recent activity</h3>
       <!-- ACTIVITY:START -->
-      <p><sub>...</sub></p>
+      <p><sub>No recent public activity found.</sub></p>
       <!-- ACTIVITY:END -->
       <p>✧ <a href="https://ziyye3.github.io/">ziyye’s archive</a></p>
     </td>
