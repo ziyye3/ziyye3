@@ -8,7 +8,6 @@
       <!-- ACTIVITY:START -->
       <p align="center">...</p>
       <!-- ACTIVITY:END -->
-      <p align="center">· ⋆ · ⋆ ·</p>
       <hr>
       <p align="center">✧ <a href="https://ziyye3.github.io/">ziyye’s archive</a></p>
     </td>

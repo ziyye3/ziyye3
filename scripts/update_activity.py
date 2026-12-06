@@ -12,7 +12,7 @@ USER = "ziyye3"
 PROFILE_REPO = f"{USER}/{USER}".lower()
 START = "<!-- ACTIVITY:START -->"
 END = "<!-- ACTIVITY:END -->"
-MAX_ITEMS = 4
+MAX_ITEMS = 2
 KOREA = timezone(timedelta(hours=9))
 REPO_PATTERN = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 SHA_PATTERN = re.compile(r"^[0-9a-fA-F]{40}$")
@@ -78,8 +78,10 @@ def render(items):
     if not items:
         return '      <p align="center">...</p>'
     rows = []
-    for label, url, date in items:
-        rows.append(f'      <p>✧ <a href="{escape(url, quote=True)}">{escape(label)}</a> · {escape(date)}</p>')
+    for index, (label, url, date) in enumerate(items[:MAX_ITEMS]):
+        if index:
+            rows.append('      <p align="center">· ⋆ · ⋆ ·</p>')
+        rows.append(f'      <p align="center">✧ <a href="{escape(url, quote=True)}">{escape(label)}</a><br>{escape(date)}</p>')
     return "\n".join(rows)
 
 
