@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 332" width="1000" height="332" role="img" aria-labelledby="title desc">
+  <title id="title">Choose your piece</title>
+  <desc id="desc">A chessboard in two overlapping frames. Six chess pieces take turns speaking.</desc>
+  <style>
+    text { font-family: Georgia, "Times New Roman", "Liberation Serif", serif; text-anchor: middle; }
+    @media (prefers-reduced-motion: no-preference) {
+      .turn { animation: choose 18.84s steps(1, end) infinite; }
+    }
+    @keyframes choose {
+      0% { opacity: 1; }
+      16.66666%, 100% { opacity: 0; }
+    }
+  </style>
+  <defs>
+    <pattern id="checks" patternUnits="userSpaceOnUse" width="64" height="64">
+      <rect width="64" height="64" fill="#E5DFD2"/>
+      <path d="M32 0h32v32H32zM0 32h32v32H0z" fill="#302D28"/>
+    </pattern>
+    <path id="star" d="M0-10C.85-2.2 1.8-1.1 8 0 1.8 1.1 .85 2.2 0 10-.85 2.2-1.8 1.1-8 0-1.8-1.1-.85-2.2 0-10Z" fill="#8F681C"/>
+    <clipPath id="corner"><rect x="264" y="46" width="32" height="32"/></clipPath>
+    <path id="base" d="M9 24H23L27 29.5H5Z"/>
+    <g id="king"><path d="M16 1v8M12.5 4h7M16 14C8 2 0 12 6 19L9 24H23L26 19C32 12 24 2 16 14ZM16 9v10M7 20h18"/><use xlink:href="#base"/></g>
+    <g id="queen"><path d="M4 9l5 15h14l5-15-7 7-5-11-5 11Z M8 20h16 M4 9a2 2 0 1 0 0-4 2 2 0 1 0 0 4M16 5a2 2 0 1 0 0-4 2 2 0 1 0 0 4M28 9a2 2 0 1 0 0-4 2 2 0 1 0 0 4"/><use xlink:href="#base"/></g>
+    <g id="rook"><path d="M9 24l1.5-10L5 10V3h4.5v4h4.3V3h4.4v4h4.3V3H27v7l-5.5 4L23 24ZM6 11h20M10.5 14h11"/><use xlink:href="#base"/></g>
+    <g id="bishop"><path d="M16 6a2.5 2.5 0 1 0 0-5 2.5 2.5 0 1 0 0 5ZM16 6C11 11 3 16 11 21L9 24H23L21 21C29 16 21 11 16 6ZM11 21h10M16 12v5M13.5 14.5h5"/><use xlink:href="#base"/></g>
+    <g id="knight"><path d="M8 24C8 20 16 19 16 12L8 17Q6 19 3 15L8 7L12 5L13 1L17 5C24 5 28 12 26 24ZM13 9l-1 .6M19 9q5 4 4 11"/><use xlink:href="#base"/></g>
+    <g id="pawn"><path d="M8 24Q13 18 12 14Q10 14 10 12L12.5 10A5.3 5.3 0 1 1 19.5 10L22 12Q22 14 20 14Q19 18 24 24ZM12 14h8"/><use xlink:href="#base"/></g>
+  </defs>
+
+  <g transform="translate(9 -5)">
+    <g stroke="#302D28" fill="none" stroke-width="1.15">
+      <path d="M164 312L34 313 30 38 296 27 304 308 176 312"/>
+      <path d="M164 312L22 292 49 26 307 46 286 320 176 312"/>
+    </g>
+    <rect transform="translate(40 46)" width="256" height="256" fill="url(#checks)" stroke="#302D28" stroke-width="1.1"/>
+    <use xlink:href="#star" transform="translate(33 155) scale(.9)"/>
+    <use xlink:href="#star" transform="translate(229 30)"/>
+    <use xlink:href="#star" transform="translate(80 22) scale(.46)"/>
+    <circle cx="170" cy="312" r="2.5" fill="#8F681C"/>
+    <g stroke="#302D28">
+      <g id="chain" fill="none" stroke-linecap="round">
+        <path d="M242 30Q264 53 295 32M262 29Q273 59 302 61M281 45V72M290 42V63M298 48V66M298 78V97" stroke-dasharray=".2 3.4" stroke-width="1.5"/>
+        <circle cx="255" cy="39.6" r="2.3"/>
+        <circle cx="298" cy="72" r="3.2"/>
+      </g>
+    </g>
+    <use xlink:href="#chain" clip-path="url(#corner)" stroke="#E5DFD2"/>
+    <g fill="#8F681C">
+      <circle cx="275" cy="51" r="2.1"/><circle cx="281" cy="68" r="2.3"/>
+      <circle cx="290" cy="58" r="1.8"/><circle cx="298" cy="87" r="2.1"/>
+    </g>
+  </g>
+
+  <use xlink:href="#star" transform="translate(535 100) scale(.72)"/>
+  <text x="657" y="108" fill="#141218" font-size="22" font-weight="bold">Choose your piece</text>
+  <use xlink:href="#star" transform="translate(779 100) scale(.72)"/>
+  <g fill="none" stroke="#141218" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round" opacity=".64">
+    <use xlink:href="#king" transform="translate(462.6 143) scale(.9)"/>
+    <use xlink:href="#queen" transform="translate(534.6 143) scale(.9)"/>
+    <use xlink:href="#rook" transform="translate(606.6 143) scale(.9)"/>
+    <use xlink:href="#bishop" transform="translate(678.6 143) scale(.9)"/>
+    <use xlink:href="#knight" transform="translate(750.6 143) scale(.9)"/>
+    <use xlink:href="#pawn" transform="translate(822.6 143) scale(.9)"/>
+  </g>
+
+  <g class="turn" opacity="1" style="animation-delay:0s">
+    <use xlink:href="#king" transform="translate(462.6 143) scale(.9)" stroke="#8F681C" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+    <rect x="465" y="181" width="24" height="2.4" rx="1.2" fill="#8F681C"/>
+    <text x="657" y="240" font-size="21" fill="#141218"><tspan fill="#8F681C" font-size="16" font-weight="bold" letter-spacing="1.25">KING</tspan><tspan dx="14" font-style="italic">“One careful step can change the game.”</tspan></text>
+  </g>
+  <g class="turn" opacity="0" style="animation-delay:-15.7s">
+    <use xlink:href="#queen" transform="translate(534.6 143) scale(.9)" stroke="#8F681C" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+    <rect x="537" y="181" width="24" height="2.4" rx="1.2" fill="#8F681C"/>
+    <text x="657" y="240" font-size="21" fill="#141218"><tspan fill="#8F681C" font-size="16" font-weight="bold" letter-spacing="1.25">QUEEN</tspan><tspan dx="14" font-style="italic">“Wherever the board leads, I can follow.”</tspan></text>
+  </g>
+  <g class="turn" opacity="0" style="animation-delay:-12.56s">
+    <use xlink:href="#rook" transform="translate(606.6 143) scale(.9)" stroke="#8F681C" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+    <rect x="609" y="181" width="24" height="2.4" rx="1.2" fill="#8F681C"/>
+    <text x="657" y="240" font-size="21" fill="#141218"><tspan fill="#8F681C" font-size="16" font-weight="bold" letter-spacing="1.25">ROOK</tspan><tspan dx="14" font-style="italic">“I’ll hold the line.”</tspan></text>
+  </g>
+  <g class="turn" opacity="0" style="animation-delay:-9.42s">
+    <use xlink:href="#bishop" transform="translate(678.6 143) scale(.9)" stroke="#8F681C" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+    <rect x="681" y="181" width="24" height="2.4" rx="1.2" fill="#8F681C"/>
+    <text x="657" y="240" font-size="21" fill="#141218"><tspan fill="#8F681C" font-size="16" font-weight="bold" letter-spacing="1.25">BISHOP</tspan><tspan dx="14" font-style="italic">“There’s more than one way to see the board.”</tspan></text>
+  </g>
+  <g class="turn" opacity="0" style="animation-delay:-6.28s">
+    <use xlink:href="#knight" transform="translate(750.6 143) scale(.9)" stroke="#8F681C" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+    <rect x="753" y="181" width="24" height="2.4" rx="1.2" fill="#8F681C"/>
+    <text x="657" y="240" font-size="21" fill="#141218"><tspan fill="#8F681C" font-size="16" font-weight="bold" letter-spacing="1.25">KNIGHT</tspan><tspan dx="14" font-style="italic">“Who says I have to go straight?”</tspan></text>
+  </g>
+  <g class="turn" opacity="0" style="animation-delay:-3.14s">
+    <use xlink:href="#pawn" transform="translate(822.6 143) scale(.9)" stroke="#8F681C" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+    <rect x="825" y="181" width="24" height="2.4" rx="1.2" fill="#8F681C"/>
+    <text x="657" y="240" font-size="21" fill="#141218"><tspan fill="#8F681C" font-size="16" font-weight="bold" letter-spacing="1.25">PAWN</tspan><tspan dx="14" font-style="italic">“One square at a time, I’ll find my way.”</tspan></text>
+  </g>
+</svg>

@@ -35,11 +35,12 @@ def activity_for(event):
         label = f"Pushed to {repo}"
         url = f"{repo_url}/commit/{head}"
     elif kind == "PullRequestEvent":
-        number = payload.get("number")
+        pr = payload.get("pull_request") or {}
+        number = payload.get("number") or pr.get("number")
         action = payload.get("action")
         if type(number) is not int or number < 1 or action not in ("opened", "closed", "reopened"):
             return None
-        merged = (payload.get("pull_request") or {}).get("merged") is True
+        merged = pr.get("merged") is True
         verb = "Merged" if action == "closed" and merged else action.capitalize()
         label = f"{verb} PR #{number} in {repo}"
         url = f"{repo_url}/pull/{number}"
@@ -76,13 +77,12 @@ def make_items(events):
 
 def render(items):
     if not items:
-        return '      <p align="center">...</p>'
-    rows = []
-    for index, (label, url, date) in enumerate(items[:MAX_ITEMS]):
-        if index:
-            rows.append('      <p align="center">· ⋆ · ⋆ ·</p>')
-        rows.append(f'      <p align="center">✧ <a href="{escape(url, quote=True)}">{escape(label)}</a><br>{escape(date)}</p>')
-    return "\n".join(rows)
+        return ""
+    rows = [
+        f'  <samp>{escape(date)}</samp> ✧ <a href="{escape(url, quote=True)}">{escape(label)}</a>'
+        for label, url, date in items[:MAX_ITEMS]
+    ]
+    return '<p align="center">\n' + "<br>\n".join(rows) + "\n</p>"
 
 
 def update_readme(path, items):
@@ -91,7 +91,8 @@ def update_readme(path, items):
         raise ValueError("README must contain exactly one ordered pair of activity markers")
     before, rest = source.split(START, 1)
     _, after = rest.split(END, 1)
-    updated = before + START + "\n" + render(items) + "\n      " + END + after
+    block = render(items)
+    updated = before + "\n".join(filter(None, (START, block, END))) + after
     if updated != source:
         path.write_text(updated, encoding="utf-8")
 
@@ -118,7 +119,7 @@ def main():
         events = fetch_events()
         items = make_items(events)
         update_readme(Path("README.md"), items)
-        print(f"Updated README with {len(items)} public activities.")
+        print(f"Checked {len(events)} public events, showing {len(items)} activities.")
     except (OSError, ValueError, urllib.error.URLError, json.JSONDecodeError) as exc:
         raise SystemExit(f"Activity update failed; README was not changed: {exc}")
 
